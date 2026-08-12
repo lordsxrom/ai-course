@@ -1,30 +1,24 @@
-# `.cursor/` — ученический (portable) харнес
+# `.cursor/` — entrypoint курса (не student harness)
 
-Это **твой** харнес. Его имеет смысл переносить в другие проекты.
+Cursor читает **только эту папку** автоматически. Здесь лежит **проводка**, а не твой рабочий QA-харнес.
 
-```
-.cursor/
-  rules/     # твои стандарты QA/AQA/работы с агентом
-  skills/    # твои сценарии (write-tests, bug-to-test, …)
-  agents/    # позже
-  mcp.json   # позже, если понадобится
-```
+## Что здесь
 
-## Что сюда класть
+| | |
+|---|---|
+| `rules/course-workspace.mdc` | Роутинг Teacher / Student / Author |
+| `skills/grade-homework/` | stub → `teacher/` |
+| `skills/scaffold-*/` | stub → `teacher/skills/scaffold-*` |
+| `COURSE_ONLY.md` | Что не экспортировать |
 
-Ученические rules/skills из ДЗ курса — **сюда**.  
-Так Cursor подхватывает их в этом воркспейсе, и тот же набор уезжает с тобой.
+## Чего здесь нет
 
-## Что сюда не класть (логика Teacher)
+- Учебных skills (`write-e2e`, `bug-to-test`) → [`student/`](../student/README.md)  
+- Полной логики Teacher → [`teacher/`](../teacher/README.md)  
+- Инструментов автора → [`author/`](../author/README.md)
 
-Полный преподаватель живёт в [`teacher/`](../teacher/README.md).  
-В `.cursor` допускаются только **тонкие COURSE_ONLY** куски, чтобы в репо курса работала проверка ДЗ — их **не** копируешь в другие проекты.
+## Экспорт
 
-Список исключений при экспорте: [`COURSE_ONLY.md`](COURSE_ONLY.md).  
-Раскладка: [`docs/cursor-layout.md`](../docs/cursor-layout.md).
+При переносе «своего» харнеса в другой проект **не копируй** `.cursor/` целиком — только содержимое [`student/`](../student/README.md) минус course-only.
 
-## Экспорт в другой проект
-
-1. Скопируй `.cursor/rules` и `.cursor/skills`, **кроме** путей из `COURSE_ONLY.md`.  
-2. Не копируй папку `teacher/`.  
-3. Не копируй `weeks/`, rubrics, submissions — это материалы курса, не харнес.
+Полная схема: [docs/cursor-layout.md](../docs/cursor-layout.md).

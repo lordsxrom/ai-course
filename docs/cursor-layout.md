@@ -1,68 +1,167 @@
-# Где что лежит: `.cursor` vs `teacher`
+# Раскладка харнесов — три роли + личные наборы вне курса
+
+Cursor «из коробки» подхватывает только [`.cursor/`](../.cursor/README.md) в корне открытого workspace. Поэтому мы **не** кладём три харнеса в одну папку — разводим по смыслу и явно описываем, что куда копировать.
 
 ```mermaid
 flowchart TB
-  subgraph portable [Переиспользуешь где угодно]
-    C[".cursor/ — STUDENT harness"]
+  subgraph curriculum [Репозиторий курса / workbook]
+    E[".cursor/ — entrypoint"]
+    T["teacher/ — Teacher"]
+    S["student/ — Student"]
+    A["author/ — Author"]
   end
-  subgraph course_only [Только репо ai-course]
-    T["teacher/ — преподаватель"]
-    W["weeks/ templates/ docs уроков"]
-    Stub[".cursor stub COURSE_ONLY"]
+  subgraph personal [Вне курса]
+    H["~/.cursor/skills/ — личные харнесы"]
   end
-  Stub -->|роутит проверку ДЗ| T
-  C -->|копируешь в| P[другие проекты / projects/*]
+  E -->|stub| T
+  S -->|export| H
+  S -->|copy| P["projects/*/.cursor/"]
+  A -.->|только maintainer| curriculum
 ```
 
-## Student = корневой `.cursor/`
+---
 
-Cursor и так ищет rules/skills здесь. Значит твой харнес:
+## Четыре слоя (запомни таблицу)
 
-1. Растёт в `.cursor/` по мере курса  
-2. Подхватывается в этом воркспейсе  
-3. Копируется в другие репо **почти целиком**
+| Слой | Папка | Кто | Portable? | Зачем |
+|------|-------|-----|-----------|-------|
+| **Entrypoint** | `.cursor/` | Курс | Нет | Stub'ы и router, чтобы Cursor нашёл Teacher |
+| **Teacher** | `teacher/` | Курс | Нет | Проверка ДЗ, scaffold-ТЗ приложений |
+| **Student** | `student/` | Ученик | **Да** | Rules/skills, которые ты строишь на курсе |
+| **Author** | `author/` | Автор curriculum | Нет | Правка уроков, rubrics, публикация — не для учеников |
 
-См. [`.cursor/README.md`](../.cursor/README.md).
+**Workbook студента** = template + `student/` (растёт) + `projects/` + submissions.  
+**Curriculum автора** = то же + правки в `weeks/`, `author/`.
 
-Когда урок скажет «создай skill/rule» — путь по умолчанию:
+---
 
-- `.cursor/skills/<name>/SKILL.md`
-- `.cursor/rules/<name>.mdc`
+## 1. Entrypoint — `.cursor/` (не «весь харнес»)
 
-## Teacher = `teacher/` (особый контур)
+Только то, без чего Cursor не свяжет курс с Teacher:
 
-| | |
-|---|---|
-| Роль | `teacher/rules/teacher.mdc` |
-| Проверка ДЗ | `teacher/skills/grade-homework/SKILL.md` |
-| **Болванки приложений** | `teacher/skills/scaffold-*/SKILL.md` — [каталог](../teacher/skills/scaffold-apps/README.md) |
-| Зачем отдельно | Portable-харнес не раздувается; ТЗ приложений версионируются с curriculum |
+| Файл | Роль |
+|------|------|
+| `rules/course-workspace.mdc` | Роутинг: Teacher / Student / Author |
+| `skills/grade-homework/` | stub → `teacher/skills/grade-homework` |
+| `skills/scaffold-*/` | stub → `teacher/skills/scaffold-*` |
+| `COURSE_ONLY.md` | Список «не экспортировать» |
 
-Stub'ы в `.cursor` (COURSE_ONLY):
+**Сюда не кладём** учебные `write-e2e`, `bug-to-test` — они живут в `student/`.
 
-- `grade-homework` → проверка ДЗ  
-- `scaffold-web-tip-calculator`, `scaffold-android-water-tracker`, … → полное ТЗ в `teacher/`  
-- `course-workspace.mdc` — роутинг  
+Подробнее: [`.cursor/README.md`](../.cursor/README.md).
 
-Список: [`.cursor/COURSE_ONLY.md`](../.cursor/COURSE_ONLY.md).
+---
 
-## Экспорт — чеклист
+## 2. Teacher — `teacher/`
 
-| Копировать | Не копировать |
-|------------|----------------|
-| Свои `.cursor/rules/*.mdc` | `course-workspace.mdc` |
-| Свои `.cursor/skills/*` (свои QA skills) | stub `grade-homework`, stub `scaffold-*` |
-| | вся папка `teacher/` |
-| | `weeks/`, submissions, rubrics |
+Виртуальный преподаватель и **готовые ТЗ болванок** приложений.
 
-## `harness/` папка
+| Содержимое | Примеры |
+|------------|---------|
+| rules | `teacher.mdc` |
+| skills | `grade-homework`, `scaffold-web-tip-calculator`, … |
 
-Устарела как место хранения. См. [`harness/README.md`](../harness/README.md) — редирект на `.cursor/`.
+- Есть в workbook **намеренно** — чтобы `проверь домашку` работала offline.  
+- **Не копируешь** в рабочие проекты и не смешиваешь со `student/`.  
+- Каталог scaffold: [teacher/skills/scaffold-apps/README.md](../teacher/skills/scaffold-apps/README.md).
 
-## Связь с ДЗ
+---
 
-| Метка | Куда писать артефакт харнеса |
-|-------|------------------------------|
-| Новый ученический skill/rule | `.cursor/…` |
-| Правка логики проверки ДЗ | `teacher/…` (обычно не твоя задача) |
-| Кейсы, баги, сдачи | `weeks/`, `templates/`, `docs/` |
+## 3. Student — `student/` (твой portable-харнес курса)
+
+Сюда по урокам складывается **твой** QA/AQA-харнес:
+
+```text
+student/
+  README.md
+  rules/          # qa-standards.mdc, web-testing.mdc, …
+  skills/         # write-unit-tests, run-and-fix, …
+  agents/         # позже
+  memory-bank/    # позже
+```
+
+### Как Cursor это видит
+
+Папка `student/` **не** подхватывается автоматически. Три рабочих паттерна:
+
+| Паттерн | Когда |
+|---------|--------|
+| **`@student/skills/...`** в чате | Достаточно для большинства уроков |
+| **Копия в `.cursor/`** | Если нужен auto-discovery skill по имени |
+| **Копия в `projects/foo/.cursor/`** | Работа над одним приложением изолированно |
+
+### Экспорт после курса
+
+```bash
+# перенести в личный харнес (все проекты)
+cp -R student/skills/* ~/.cursor/skills/
+cp -R student/rules/*  ~/.cursor/rules/   # если используешь project-style rules локально
+```
+
+Или отдельный git-репо `my-qa-harness/` — клонируешь и копируешь в нужный проект.
+
+---
+
+## 4. Author — `author/` (только maintainer)
+
+Для **автора** curriculum (`lordsxrom/ai-course`): правка недель, rubrics, push в GitHub.
+
+```text
+author/
+  README.md
+  rules/
+  skills/       # publish-week, lint-rubric, … — по мере надобности
+```
+
+**Студентам:** папка в template может приехать пустой — **не использовать**, не класть туда ДЗ.  
+См. [author/README.md](../author/README.md).
+
+Author ≠ Teacher: Author пишет курс; Teacher проверяет ученика.
+
+---
+
+## Личные харнесы вне этого курса
+
+Курс — один из нескольких контекстов (работа, pet-project, другой стек).
+
+| Задача | Куда (рекомендация Cursor) |
+|--------|----------------------------|
+| Универсальный QA-харнес на все проекты | `~/.cursor/skills/<name>/` |
+| Харнес команды / проекта | `<repo>/.cursor/skills/` |
+| Харнес с курса QA→Automation | `student/` → export в `~/.cursor/` |
+| Проверка ДЗ / scaffold курса | `teacher/` (не export) |
+
+Именуй по домену: `~/.cursor/skills/work-e2e/`, `~/.cursor/skills/course-qa/` — не смешивай в одной куче без префикса.
+
+---
+
+## Матрица «куда положить новый файл»
+
+| Ты хочешь… | Путь |
+|------------|------|
+| Skill проверки домашки | `teacher/skills/` + stub `.cursor/skills/` |
+| Skill scaffold приложения | `teacher/skills/scaffold-*/` + stub |
+| Skill «пиши e2e по стандарту QA» | `student/skills/` |
+| Rule «DoD = зелёный CI» | `student/rules/` |
+| Skill «сверстай неделю 3» | `author/skills/` |
+| Router «не путай Teacher и Student» | `.cursor/rules/course-workspace.mdc` |
+| Домашка, кейсы, код app | `weeks/`, `templates/`, `projects/` — **не харнес** |
+
+---
+
+## Workbook vs curriculum
+
+| Артефакт | Curriculum (GitHub автора) | Workbook (GitHub студента) |
+|----------|----------------------------|----------------------------|
+| `weeks/`, `teacher/` | ✅ | ✅ (копия template) |
+| `author/` | ✅ (author ведёт) | ⚠️ игнорировать |
+| `student/` | пустой README | ✅ растёт |
+| submissions, projects | ❌ | ✅ |
+
+→ [github-workflow.md](github-workflow.md)
+
+---
+
+## Папка `harness/` удалена
+
+Раньше планировали `harness/` — дублировала `student/` и путала. Актуальная схема только в этом файле.

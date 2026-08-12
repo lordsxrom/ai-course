@@ -1,18 +1,27 @@
 # COURSE_ONLY — не тащить в другие проекты
 
-Файлы ниже нужны, пока воркспейс = репо `ai-course`.  
-При копировании **portable** харнеса в другой проект — **исключи**:
+При экспорте **student harness** в `~/.cursor/` или другой репо — **не копируй**:
 
-| Путь | Зачем |
-|------|--------|
-| `.cursor/rules/course-workspace.mdc` | Раскладка + роутинг |
-| `.cursor/skills/grade-homework/` | Проверка ДЗ → `teacher/` |
-| `.cursor/skills/scaffold-*/` | Болванки приложений → `teacher/skills/scaffold-*/` |
-| `.cursor/COURSE_ONLY.md` | Этот список |
-| `.cursor/README.md` | Заменить README проекта |
+| Путь | Слой |
+|------|------|
+| `.cursor/rules/course-workspace.mdc` | Entrypoint |
+| `.cursor/skills/grade-homework/` | Entrypoint stub |
+| `.cursor/skills/scaffold-*/` | Entrypoint stub |
+| `.cursor/COURSE_ONLY.md` | Meta |
+| `.cursor/README.md` | Meta |
+| **`teacher/`** целиком | Teacher |
+| **`author/`** целиком | Author |
 
-Папка **`teacher/`** целиком — только курс, never export.
+## Что экспортировать (Student)
 
-**Scaffold skills** в workbook студента работают, пока есть `teacher/` + stubs. В чистый portable `.cursor/` (без teacher) scaffold не копируются — студент к тому моменту собирает свой `write-scaffold` или копирует ТЗ в промпт.
+| Копировать | Откуда |
+|------------|--------|
+| rules, skills, agents, memory-bank | **`student/`** |
 
-Всё остальное в `.cursor/rules` и `.cursor/skills` (не из таблицы) — твой portable harness.
+Опционально: дубли в `.cursor/skills/` **только если** ты сам туда копировал student skills для auto-discovery — тогда копируй без путей из таблицы выше.
+
+## Личные харнесы вне курса
+
+Другие задачи (работа, другой стек) → отдельные каталоги в `~/.cursor/skills/<domain>/`, не смешивать с `student/` без префикса.
+
+Схема: `docs/cursor-layout.md`.

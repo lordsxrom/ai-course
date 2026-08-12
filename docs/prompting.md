@@ -39,9 +39,10 @@ QA-заказ (цель, риск, DoD) → AI-артефакт → HAND-при�
 
 ## Два контура харнеса
 
-- **Student (portable):** `.cursor/` — переносишь в другие проекты (минус COURSE_ONLY)  
+- **Student (portable):** `student/` — переносишь в `~/.cursor/` или другие проекты  
 - **Teacher:** `teacher/` — только курс  
-- См. `docs/cursor-layout.md`
+- **Author:** `author/` — только maintainer  
+- **Entrypoint:** `.cursor/` — stub, не копировать
 
 ## Пример хорошего промпта (negative для split 1…20)
 

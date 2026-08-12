@@ -49,8 +49,10 @@ flowchart LR
 | `weeks/01/submissions/` | твоя сдача |
 | `weeks/01/practice/` | учебные артефакты практики |
 | `templates/` | рабочие шаблоны курса |
-| `.cursor/` | **твой portable харнес** (+ тонкий COURSE_ONLY stub препода) |
-| `teacher/` | **препод** — не копировать в другие проекты |
+| `.cursor/` | **entrypoint** (stub), не student harness |
+| `student/` | **твой** portable харнес |
+| `teacher/` | препод |
+| `author/` | maintainer — не трогать |
 | `docs/cursor-layout.md` | раскладка двух контуров |
 
 Сдача урока N: `weeks/01/submissions/lesson-NN.md`.  

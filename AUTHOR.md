@@ -49,15 +49,13 @@ gh repo edit --template
 
 ## Как самому проходить курс
 
-Два clone:
-
 | Папка | Назначение |
 |-------|------------|
-| `ai-course` | curriculum, правки уроков |
-| `ai-course-work` | workbook из template, домашки и projects |
+| `ai-course` | curriculum, правки уроков, **`author/`** |
+| `ai-course-work` | workbook из template, **`student/`**, домашки |
 
-Так ответы не засоряют upstream.
+Author harness (`author/`) — только в curriculum-clone maintainer'а.
 
 ---
 
-Подробнее: [docs/github-workflow.md](docs/github-workflow.md)
+Подробнее: [docs/github-workflow.md](docs/github-workflow.md) · [docs/cursor-layout.md](docs/cursor-layout.md)

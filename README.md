@@ -73,7 +73,8 @@
 ## Полезные ссылки
 
 - [Старт студента](STUDENT.md)  
-- [Раскладка `.cursor` и Teacher](docs/cursor-layout.md)  
+- [Раскладка харнесов: Student / Teacher / Author](docs/cursor-layout.md)  
+- [Student harness (`student/`)](student/README.md)  
 - [Шпаргалка промптов](docs/prompting.md) (заполняешь на checkpoint модуля 1)  
 - [Приложения курса](projects/README.md)  
 - [Scaffold skills — болванки приложений](teacher/skills/scaffold-apps/README.md)

@@ -61,7 +61,7 @@ flowchart LR
 | `weeks/**/CHECKPOINT.md`, README | `weeks/**/practice/**` (артефакты) |
 | `templates/` (канон/скелет) | правки шаблонов под себя, filled examples в practice |
 | `teacher/`, docs курса | — |
-| `.cursor` COURSE_ONLY stub | **его** skills/rules в `.cursor/` + `projects/` |
+| `.cursor` COURSE_ONLY stub | **`student/`** + `projects/` |
 
 ## Обновления курса у студента
 
@@ -95,4 +95,4 @@ git merge upstream/main   # или rebase — осторожно с конфли
 
 - Логика препода в curriculum: `teacher/` + COURSE_ONLY stub.  
 - Уезжает студенту вместе с template — чтобы самопроверка работала offline.  
-- Portable skills студента копятся в **его** `.cursor/` и пушатся в **его** GitHub — это уже его харнес, не твой курс.
+- Portable skills студента копятся в **`student/`** и пушатся в **его** GitHub — это его харнес, не curriculum.

@@ -13,7 +13,7 @@
 |---|------|--------|
 | 1 | Scaffold приложения + Git | ✅ [открыт](lessons/01-scaffold-and-git.md) |
 | 2 | Unit-тесты (Vitest) по `tip-suites` | скоро |
-| 3 | GitHub Actions + rule в `.cursor/` | скоро |
+| 3 | GitHub Actions + rule в `student/rules/` | скоро |
 | 4 | Smoke / regression, run-and-fix | скоро |
 
 **Spec:** [spec/tip-calculator.md](spec/tip-calculator.md)

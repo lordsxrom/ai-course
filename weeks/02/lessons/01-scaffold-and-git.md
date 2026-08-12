@@ -159,4 +159,4 @@ Teacher проверит файлы **локально** в твоём workbook;
 
 ## Отложено
 
-Vitest, GitHub Actions, Share, Playwright, rule в `.cursor/` — уроки 2.2–2.4.
+Vitest, GitHub Actions, Share, Playwright, rule в `student/rules/` — уроки 2.2–2.4.

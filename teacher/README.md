@@ -1,15 +1,21 @@
-# Teacher (только репо курса)
+# Teacher harness
 
-Преподаватель курса **не** часть твоего portable-харнеса.
+Проверка домашки и **scaffold-ТЗ** приложений. Часть curriculum; в workbook нужен для `проверь домашку`.
 
 | | |
 |---|---|
 | Роль | `teacher/rules/teacher.mdc` |
 | Проверка ДЗ | `teacher/skills/grade-homework/SKILL.md` |
-| **Болванки приложений** | `teacher/skills/scaffold-*/SKILL.md` — [каталог](skills/scaffold-apps/README.md) |
-| Как вызывается | stub в `.cursor/skills/` → читает `teacher/…` |
+| Болванки apps | [scaffold-apps/](skills/scaffold-apps/README.md) |
+| Вызов | stub в `.cursor/skills/` → читает `teacher/` |
 
-**Не копируй** папку `teacher/` в другие проекты и не сливай её содержимое в «свой» набор rules/skills для работы.
+**Не путать:**
 
-Ученический харнес: корневой [`.cursor/`](../.cursor/README.md).  
-Раскладка: [`docs/cursor-layout.md`](../docs/cursor-layout.md).
+| Teacher | Student | Author |
+|---------|---------|--------|
+| `teacher/` | `student/` | `author/` |
+| проверяет ученика | харнес ученика | ведёт curriculum |
+
+**Не копируй** `teacher/` в portable-харнес и в `projects/`.
+
+Entrypoint: [`.cursor/README.md`](../.cursor/README.md) · схема: [docs/cursor-layout.md](../docs/cursor-layout.md)

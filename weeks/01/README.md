@@ -53,6 +53,8 @@
 
 Все ответы — в **твоём** GitHub. Как устроено: [STUDENT.md](../STUDENT.md).
 
+Харнес курса: **`student/`** (пока пустой) · Teacher **`teacher/`** · [схема](../docs/cursor-layout.md).
+
 ---
 
 ## Метки HAND / AI / MIX

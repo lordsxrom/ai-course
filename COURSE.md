@@ -43,10 +43,12 @@ flowchart LR
 
 ## Харнес
 
-| Контур | Где | Зачем |
-|--------|-----|--------|
-| Student | `.cursor/` | Твои rules/skills — portable |
-| Teacher | `teacher/` | Проверка ДЗ, scaffold-ТЗ приложений |
+| Слой | Где | Зачем |
+|------|-----|--------|
+| **Student** | **`student/`** | Твои rules/skills — portable |
+| Teacher | `teacher/` | Проверка ДЗ, scaffold-ТЗ |
+| Author | `author/` | Maintainer curriculum |
+| Entrypoint | `.cursor/` | Stub + router (не харнес) |
 
 → [docs/cursor-layout.md](docs/cursor-layout.md)
 

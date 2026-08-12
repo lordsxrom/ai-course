@@ -46,8 +46,9 @@ projects/web-tip-calculator/                →  код приложения (с
 | Пиши сюда | Не трогай |
 |-----------|-----------|
 | `weeks/WW/submissions/` | `weeks/WW/lessons/` (тексты уроков) |
-| `weeks/WW/practice/` | `teacher/` |
+| `weeks/WW/practice/` | `teacher/`, `author/` |
 | `projects/` | чужой GitHub курса |
+| **`student/rules`, `student/skills`** | stub'ы в `.cursor/` |
 
 ---
 
@@ -99,12 +100,18 @@ Teacher может не засчитать, если AI-часть сделан�
 
 ---
 
-## Харнес: что твоё, что курса
+## Харнес: четыре слоя
 
-- **Твой portable набор** (растёт по курсу): `.cursor/rules`, `.cursor/skills` — потом переносишь в другие проекты  
-- **Teacher** (проверка ДЗ, scaffold-ТЗ): `teacher/` — часть curriculum, не копируешь «на работу» как есть  
+| Слой | Папка | Тебе |
+|------|-------|------|
+| Entrypoint | `.cursor/` | stub'ы курса — **не твой** харнес |
+| **Student** | **`student/`** | **сюда** rules/skills с уроков — portable |
+| Teacher | `teacher/` | проверка ДЗ, scaffold apps |
+| Author | `author/` | игнорируй (maintainer) |
 
-Подробнее: [docs/cursor-layout.md](docs/cursor-layout.md)
+Подробно: [docs/cursor-layout.md](docs/cursor-layout.md)
+
+Личные харнесы **вне курса** (работа, другие стеки): `~/.cursor/skills/<domain>/` — отдельно от `student/`.
 
 ---
 
