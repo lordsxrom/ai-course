@@ -26,4 +26,6 @@ author/
 
 См. [AUTHOR.md](../AUTHOR.md), [docs/github-workflow.md](../docs/github-workflow.md).
 
+**План модулей 3–8:** [ROADMAP.md](ROADMAP.md)
+
 Раскладка всех харнесов: [docs/cursor-layout.md](../docs/cursor-layout.md).

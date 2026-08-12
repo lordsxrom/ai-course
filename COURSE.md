@@ -69,6 +69,8 @@ flowchart LR
 | 7 | Black-box + Appium | Yango Motors | план |
 | 8 | MCP, multi-agent | Bug Tracker | план |
 
+**План модулей 3–8 (maintainer):** [author/ROADMAP.md](author/ROADMAP.md)
+
 ---
 
 ## Модуль 1 — что внутри

@@ -64,6 +64,6 @@ Entrypoint `.cursor/` — не с mix. [docs/cursor-layout.md](../../docs/cursor
 
 ## Дальше
 
-Модуль 3 (план): Android Water Tracker.
+Модуль 3 (план): Web e2e / POM на Tip Calculator — см. [author/ROADMAP.md](../../author/ROADMAP.md).
 
 Не создан workbook? → [STUDENT.md](../../STUDENT.md)
