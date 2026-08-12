@@ -41,7 +41,7 @@ flowchart LR
 
 ## Карта репо (куда класть «поставку»)
 
-Корень: `/Users/shumskii-n/Programming/ai-course`
+Корень: `<корень твоего workbook>` (папка, открытая в Cursor)
 
 | Путь | Смысл |
 |------|--------|
@@ -53,7 +53,7 @@ flowchart LR
 | `student/` | **твой** portable харнес |
 | `teacher/` | препод |
 | `author/` | maintainer — не трогать |
-| `docs/cursor-layout.md` | раскладка двух контуров |
+| `docs/cursor-layout.md` | раскладка четырёх слоёв харнеса |
 
 Сдача урока N: `weeks/01/submissions/lesson-NN.md`.  
 Заготовка: скопируй template → `lesson-02.md` (**AI** ниже сделает это за тебя по DoD).

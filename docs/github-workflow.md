@@ -65,17 +65,17 @@ flowchart LR
 
 ## Обновления курса у студента
 
-Позже (когда появится вторая неделя) можно добавить remote:
+Чтобы подтянуть новые уроки из curriculum (модули 2, 3, …), добавь remote на репозиторий автора:
 
 ```bash
-git remote add upstream git@github.com:<ты>/ai-course.git
+git remote add upstream git@github.com:lordsxrom/ai-course.git
 git fetch upstream
 git merge upstream/main   # или rebase — осторожно с конфликтами в submissions/
 ```
 
 Правило: конфликты в `submissions/` и `practice/` студент решает в пользу **своих** ответов; уроки/rubrics — в пользу upstream.
 
-Пока модуль 1 один — достаточно template один раз.
+Если курс только что скопирован из template и upstream не нужен — достаточно одного clone. Remote имеет смысл, когда автор выкладывает обновления, а у тебя уже есть свои сдачи.
 
 ## Fork vs Template
 

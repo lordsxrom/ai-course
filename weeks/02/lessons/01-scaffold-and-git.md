@@ -26,7 +26,7 @@ flowchart LR
 
 | Роль | Этот урок |
 |------|-----------|
-| QA | принять spec, smoke в браузере, зафиксировать баги если есть |
+| QA | принять spec, smoke в браузере, зафиксировать баги, если есть |
 | AI | scaffold проекта и UI по DoD |
 | AQA | только `npm run dev` / позже тесты |
 
@@ -106,7 +106,7 @@ Skill: `teacher/skills/scaffold-web-tip-calculator/SKILL.md` (в Cursor подх
 
 Ограничения:
 - только projects/web-tip-calculator/**
-- без тестов и CI (урок 2.2)
+- без тестов (урок 2.2) и CI (урок 2.3)
 
 DoD:
 1. npm install && npm run dev стартует без ошибок
@@ -159,4 +159,4 @@ Teacher проверит файлы **локально** в твоём workbook;
 
 ## Отложено
 
-Vitest, GitHub Actions, Share, Playwright, rule в `student/rules/` — уроки 2.2–2.4.
+Vitest, GitHub Actions, Playwright, rule в `student/rules/` — уроки 2.2–2.4.

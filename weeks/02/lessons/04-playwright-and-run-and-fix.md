@@ -51,7 +51,7 @@ Allowlist: `projects/web-tip-calculator/**`
 DoD:
 1. npm run test:e2e локально green (или document if env block)
 2. Не ломать npm test unit
-3. Обнови CI workflow: job или step для e2e (optional if heavy — note in README)
+3. Обнови CI workflow: job или step для e2e (опционально, если тяжело — заметка в README)
 ```
 
 ---

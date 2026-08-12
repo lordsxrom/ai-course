@@ -37,7 +37,7 @@ perPerson = total / split
 ### Вне скоупа урока 2.1
 
 - Share / clipboard (модуль 1 — только на бумаге)
-- e2e Playwright (урок 2.3+)
+- e2e Playwright (урок 2.4)
 - красота, i18n, persistence
 
 ---

@@ -43,7 +43,7 @@ projects/bug-tracker-web/
 Фаза: scaffold.
 ```
 
-3. Принми diff, проверь smoke из урока  
+3. Прими diff, проверь smoke из урока  
 4. `git commit` + `git push`
 
 Каталог всех scaffold skills: [teacher/skills/scaffold-apps/README.md](../teacher/skills/scaffold-apps/README.md)

@@ -49,7 +49,7 @@ flowchart LR
 | `student/rules/web-testing.mdc` | 2.3 |
 | `student/skills/run-and-fix/SKILL.md` | 2.4 |
 
-Entrypoint `.cursor/` — не с mix. [docs/cursor-layout.md](../../docs/cursor-layout.md)
+Entrypoint `.cursor/` — не смешивай с `student/`. [docs/cursor-layout.md](../../docs/cursor-layout.md)
 
 ---
 
