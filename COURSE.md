@@ -61,7 +61,7 @@ flowchart LR
 | # | Тема | Приложение | Статус |
 |---|------|------------|--------|
 | 1 | Cursor + основы QA | артефакты на бумаге | ✅ [weeks/01](weeks/01) |
-| 2 | Web + unit + CI | Tip Calculator | 🟡 [урок 1](weeks/02/lessons/01-scaffold-and-git.md) |
+| 2 | Web + unit + CI + e2e smoke | Tip Calculator | ✅ [weeks/02](weeks/02) |
 | 3 | Web e2e, POM | Tip Calculator | план |
 | 4 | Android | Water Tracker | план |
 | 5 | iOS | Countdown List | план |
@@ -84,12 +84,14 @@ flowchart LR
 
 ---
 
-## Модуль 2 — что уже есть
+## Модуль 2 — что внутри
 
-1. **Scaffold** Tip Calculator (React + TS) + Git в workbook  
-2. Unit (Vitest) — скоро  
-3. GitHub Actions — скоро  
-4. Smoke / regression — скоро  
+Четыре урока + checkpoint:
+
+1. Scaffold Tip Calculator (React + TS) + Git в workbook  
+2. Unit-тесты (Vitest) + трассировка к требованиям  
+3. GitHub Actions + первый `student/rules/web-testing.mdc`  
+4. Playwright smoke + skill `run-and-fix`  
 
 → [weeks/02/README.md](weeks/02/README.md)
 
@@ -109,4 +111,4 @@ Teacher: `teacher/rules/teacher.mdc`, skill `grade-homework`.
 ## С чего начать прямо сейчас
 
 Новый студент: [STUDENT.md](STUDENT.md) → [Неделя 1](weeks/01/README.md)  
-Прошёл модуль 1: [Неделя 2, урок 1](weeks/02/lessons/01-scaffold-and-git.md)
+Прошёл модуль 1: [Неделя 2](weeks/02/README.md)

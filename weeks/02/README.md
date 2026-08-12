@@ -1,69 +1,69 @@
 # Модуль 2 — Web: Tip Calculator
 
 **Приложение:** калькулятор чаевых (React + TypeScript + Vite)  
-**Зачем:** первый «живой» продукт после бумажных кейсов; дальше — unit-тесты и CI.
+**Результат модуля:** app + unit + CI + e2e smoke + первые файлы в **`student/`** harness.
 
-Код живёт в `projects/web-tip-calculator/` **в твоём workbook**, не в репозитории автора.
-
----
-
-## Программа модуля
-
-| # | Тема | Статус |
-|---|------|--------|
-| 1 | Scaffold приложения + Git | ✅ [открыт](lessons/01-scaffold-and-git.md) |
-| 2 | Unit-тесты (Vitest) по `tip-suites` | скоро |
-| 3 | GitHub Actions + rule в `student/rules/` | скоро |
-| 4 | Smoke / regression, run-and-fix | скоро |
-
-**Spec:** [spec/tip-calculator.md](spec/tip-calculator.md)
+Код — `projects/web-tip-calculator/` в **workbook**. Spec: [spec/tip-calculator.md](spec/tip-calculator.md).
 
 ---
 
-## Урок 1 — что сделаешь
+## Программа
 
-1. Вызовешь skill **`scaffold-web-tip-calculator`** (или промпт из урока)  
-2. Agent соберёт проект в `projects/web-tip-calculator/`  
-3. Проверишь smoke: bill=100, tip=10, split=1 → total=110  
-4. Закоммитишь и запушишь в **свой** GitHub  
-5. Сдашь: `проверь домашку недели 2, урок 1`
+| # | Тема | Файл | Статус |
+|---|------|------|--------|
+| 1 | Scaffold + Git | [01-scaffold-and-git.md](lessons/01-scaffold-and-git.md) | ✅ |
+| 2 | Unit (Vitest) | [02-unit-tests-vitest.md](lessons/02-unit-tests-vitest.md) | ✅ |
+| 3 | GitHub Actions + rule | [03-github-actions-and-rule.md](lessons/03-github-actions-and-rule.md) | ✅ |
+| 4 | Playwright + run-and-fix | [04-playwright-and-run-and-fix.md](lessons/04-playwright-and-run-and-fix.md) | ✅ |
+| ✓ | **Checkpoint** | [CHECKPOINT.md](CHECKPOINT.md) | ✅ |
 
-Быстрый вызов skill:
+---
+
+## Петля модуля
+
+```mermaid
+flowchart LR
+  S[scaffold skill] --> U[unit Vitest]
+  U --> CI[GitHub Actions]
+  CI --> E[e2e smoke]
+  E --> H[student rule + skill]
+```
+
+---
+
+## Scaffold skill
 
 ```text
 Используй skill scaffold-web-tip-calculator.
-Фаза: scaffold.
-Создай projects/web-tip-calculator/
+Фаза: scaffold | +tests | +ci
 ```
 
-Полное ТЗ: [teacher/skills/scaffold-web-tip-calculator/SKILL.md](../../teacher/skills/scaffold-web-tip-calculator/SKILL.md)
+[teacher/skills/scaffold-web-tip-calculator/SKILL.md](../../teacher/skills/scaffold-web-tip-calculator/SKILL.md)
 
 ---
 
-## Git после урока
+## Student harness после модуля
 
-```bash
-git add projects/web-tip-calculator weeks/02/submissions/lesson-01.md
-git commit -m "week2 lesson1: tip calculator scaffold"
-git push
-```
+| Файл | Урок |
+|------|------|
+| `student/rules/web-testing.mdc` | 2.3 |
+| `student/skills/run-and-fix/SKILL.md` | 2.4 |
 
----
-
-## Связь с модулем 1
-
-| Из модуля 1 | В модуле 2 |
-|-------------|------------|
-| `weeks/01/practice/tip-suites.md` | основа для unit (урок 2) |
-| EP/BVA tip 0…30 | assert'ы в Vitest |
-| Accept / Reject diff | приёмка scaffold |
-
-Если `tip-suites` ещё нет — пройди [урок 1.4](../01/lessons/04-testing-types-and-design.md) или сгенерируй сuites по spec.
+Entrypoint `.cursor/` — не с mix. [docs/cursor-layout.md](../../docs/cursor-layout.md)
 
 ---
 
-## Начать
+## Сдача
 
-→ [Урок 2.1 — Scaffold и Git](lessons/01-scaffold-and-git.md)
+1. `submissions/lesson-NN.md` из template  
+2. `git push` в свой repo  
+3. `проверь домашку недели 2, урок N`  
+4. После 2.4 → `проверь checkpoint недели 2`
+
+---
+
+## Дальше
+
+Модуль 3 (план): Android Water Tracker.
 
 Не создан workbook? → [STUDENT.md](../../STUDENT.md)

@@ -36,10 +36,11 @@
 | Модуль | Содержание | Статус |
 |--------|------------|--------|
 | **1** | Cursor, DoD, diff, STLC, баги, типы тестов, checkpoint | готов |
-| **2** (начало) | Tip Calculator на React — scaffold + Git | урок 1 открыт |
+| **2** | Tip Calculator — scaffold, Vitest, CI, Playwright, student harness | готов |
 
-**Сейчас иди сюда:** [Неделя 2, урок 1](weeks/02/lessons/01-scaffold-and-git.md)  
-Если только зашёл — начни с [Недели 1](weeks/01/README.md).
+**Сейчас иди сюда:** [Неделя 2](weeks/02/README.md) (после модуля 1)  
+Если только зашёл — начни с [Недели 1](weeks/01/README.md).  
+Модуль 3 — в разработке.
 
 ---
 
