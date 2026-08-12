@@ -34,22 +34,24 @@ Cursor и так ищет rules/skills здесь. Значит твой хар�
 | | |
 |---|---|
 | Роль | `teacher/rules/teacher.mdc` |
-| Проверка | `teacher/skills/grade-homework/SKILL.md` |
-| Зачем отдельно | Не засорять portable-харнес преподом |
+| Проверка ДЗ | `teacher/skills/grade-homework/SKILL.md` |
+| **Болванки приложений** | `teacher/skills/scaffold-*/SKILL.md` — [каталог](../teacher/skills/scaffold-apps/README.md) |
+| Зачем отдельно | Portable-харнес не раздувается; ТЗ приложений версионируются с curriculum |
 
-Чтобы Cursor в курсе всё же находил команду «проверь домашку», в `.cursor` лежат **тонкие COURSE_ONLY** файлы:
+Stub'ы в `.cursor` (COURSE_ONLY):
 
-- `.cursor/skills/grade-homework/SKILL.md` — stub → читает `teacher/…`
-- `.cursor/rules/course-workspace.mdc` — раскладка + роутинг
+- `grade-homework` → проверка ДЗ  
+- `scaffold-web-tip-calculator`, `scaffold-android-water-tracker`, … → полное ТЗ в `teacher/`  
+- `course-workspace.mdc` — роутинг  
 
-Их **нельзя** тащить в другие проекты: список [`.cursor/COURSE_ONLY.md`](../.cursor/COURSE_ONLY.md).
+Список: [`.cursor/COURSE_ONLY.md`](../.cursor/COURSE_ONLY.md).
 
 ## Экспорт — чеклист
 
 | Копировать | Не копировать |
 |------------|----------------|
 | Свои `.cursor/rules/*.mdc` | `course-workspace.mdc` |
-| Свои `.cursor/skills/*` | stub `grade-homework` |
+| Свои `.cursor/skills/*` (свои QA skills) | stub `grade-homework`, stub `scaffold-*` |
 | | вся папка `teacher/` |
 | | `weeks/`, submissions, rubrics |
 

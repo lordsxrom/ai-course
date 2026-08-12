@@ -76,9 +76,20 @@ git push
 
 ---
 
-## Задание Agent (MIX — промпт HAND, код AI)
+## Задание Agent (MIX — промпт HAND или skill)
 
-Скопируй, подставь свои дефолты при необходимости:
+**Рекомендуется:** skill с полным ТЗ (Teacher harness):
+
+```text
+Используй skill scaffold-web-tip-calculator.
+Фаза: scaffold.
+Создай projects/web-tip-calculator по DoD skill.
+Allowlist: только projects/web-tip-calculator/
+```
+
+Skill: `teacher/skills/scaffold-web-tip-calculator/SKILL.md` (в Cursor подхватывается через `@scaffold-web-tip-calculator` или имя skill).
+
+**Альтернатива — ручной промпт** (если тренируешь формулировки):
 
 ```text
 Режим: Agent.
@@ -117,7 +128,7 @@ DoD:
 | **B** | HAND | Скрин или описание: что проверил глазами после `npm run dev` |
 | **C** | AI | Проект `projects/web-tip-calculator/` по spec + DoD промпта |
 | **D** | HAND | В сдаче: hash последнего commit + URL своего GitHub repo (ветка main) |
-| **E** | MIX | Промпт из урока (или свой) вставь в сдачу; 1 абзац — что пришлось Reject/переделать |
+| **E** | MIX | Промпт **или** вызов `scaffold-web-tip-calculator` + 1 абзац Reject/rework |
 | **F** | HAND | Self-check + мета |
 
 Файл: `weeks/02/submissions/lesson-01.md` (из template).

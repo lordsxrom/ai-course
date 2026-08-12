@@ -1,39 +1,122 @@
-# Старт студента
+# Стартовая инструкция для студента
 
-Курс лежит в GitHub **автора**. Твои ответы — только в **твоём** репозитории.
+Ты проходишь курс в **двух местах**: читаешь задания отсюда (template), а **ответы и код** хранишь только у себя.
 
-## 1. Создай свой workbook
+---
 
-1. Открой https://github.com/lordsxrom/ai-course (template).  
-2. Кнопка **Use this template** → Create a new repository.  
-3. Репо должно быть **под твоим аккаунтом** (не push в репо автора).  
-4. Clone свой репо и открой папку в Cursor.
+## Шаг 1. Создай свой workbook на GitHub
 
-Если доступен только fork — тоже ок, но **не** открывай PR с домашкой в upstream.
+1. Открой https://github.com/lordsxrom/ai-course  
+2. Нажми зелёную кнопку **Use this template** → **Create a new repository**  
+3. Имя любое, например `my-ai-course` — главное, что репо **под твоим аккаунтом**  
+4. Склонируй **свой** репо и открой папку в **Cursor**
 
-## 2. Где писать ответы
+```bash
+git clone git@github.com:<твой-логин>/my-ai-course.git
+cd my-ai-course
+cursor .
+```
 
-| Клади сюда | Не сюда |
-|------------|---------|
-| `weeks/WW/submissions/lesson-NN.md` (из `*.template.md`) | `weeks/WW/lessons/` |
-| `weeks/WW/practice/…` | `teacher/` |
-| `projects/…` (с недели 2+) | чужой GitHub курса |
-| свои skills в `.cursor/skills/` | файлы из `.cursor/COURSE_ONLY.md` «улучшать» без нужды |
+Не делай домашку прямо в `lordsxrom/ai-course` и не открывай PR с ответами в репозиторий автора.
 
-Подробности: [`docs/github-workflow.md`](docs/github-workflow.md).
+---
 
-## 3. Сдача и проверка
+## Шаг 2. С чего начать
 
-1. Сделай ДЗ по меткам HAND / AI / MIX.  
-2. Commit + push в **свой** remote.  
-3. В Cursor: `проверь домашку недели N, урок M`.  
-4. Rework → снова commit.
+| Если ты… | Открой |
+|----------|--------|
+| Только зашёл | [Неделя 1](weeks/01/README.md) → урок 1 |
+| Закрыл модуль 1 | [Неделя 2](weeks/02/README.md) → урок 1 (Tip Calculator) |
+| Нужна карта всего курса | [COURSE.md](COURSE.md) |
 
-Автору курса файлы сами не улетают. Если попросят ревью — пришли ссылку на свой репо.
+Ориентир по времени на модуль 1: **4–8 часов** (4 урока + checkpoint).
 
-## 4. Харнес
+---
 
-- Твой portable набор: `.cursor/` (кроме COURSE_ONLY).  
-- Препод: `teacher/` — только для проверки в этом курсе.  
+## Шаг 3. Куда класть ответы
 
-См. [`docs/cursor-layout.md`](docs/cursor-layout.md).
+Скопируй шаблон → заполни → сохрани **без** `.template` в имени:
+
+```text
+weeks/01/submissions/lesson-01.template.md  →  lesson-01.md
+weeks/01/practice/…                         →  файлы практики
+projects/web-tip-calculator/                →  код приложения (с недели 2)
+```
+
+| Пиши сюда | Не трогай |
+|-----------|-----------|
+| `weeks/WW/submissions/` | `weeks/WW/lessons/` (тексты уроков) |
+| `weeks/WW/practice/` | `teacher/` |
+| `projects/` | чужой GitHub курса |
+
+---
+
+## Шаг 4. Как сдавать урок
+
+1. Прочитай урок в `weeks/WW/lessons/`  
+2. Выполни части с метками **HAND** / **AI** / **MIX** (в каждом уроке есть таблица)  
+3. Закоммить и запушь в **свой** GitHub:
+
+```bash
+git add .
+git commit -m "week1 lesson2: cursor controls"
+git push
+```
+
+4. В чате Cursor:
+
+```text
+проверь домашку недели 1, урок 2
+```
+
+5. Если вердикт **Rework** — исправь только указанные дыры и сдай снова.
+
+---
+
+## Метки в домашке (важно)
+
+| Метка | Ты делаешь | AI делает |
+|-------|------------|-----------|
+| **HAND** | Сам: теория, выводы, smoke-таблицы, git | Можно спросить «объясни», нельзя «напиши ответ за меня» |
+| **AI** | Принимаешь diff, self-check | Agent создаёт файл/проект |
+| **MIX** | Бриф и промпт руками | Agent генерирует тело; ты принимаешь |
+
+Teacher может не засчитать, если AI-часть сделана руками или наоборот.
+
+---
+
+## Болванки приложений (с недели 2)
+
+Не нужно каждый раз придумывать ТЗ с нуля. В курсе есть **scaffold skills** с полным описанием стека и фич:
+
+```text
+Используй skill scaffold-web-tip-calculator.
+Фаза: scaffold.
+Создай projects/web-tip-calculator/
+```
+
+Список: [teacher/skills/scaffold-apps/README.md](teacher/skills/scaffold-apps/README.md)
+
+---
+
+## Харнес: что твоё, что курса
+
+- **Твой portable набор** (растёт по курсу): `.cursor/rules`, `.cursor/skills` — потом переносишь в другие проекты  
+- **Teacher** (проверка ДЗ, scaffold-ТЗ): `teacher/` — часть curriculum, не копируешь «на работу» как есть  
+
+Подробнее: [docs/cursor-layout.md](docs/cursor-layout.md)
+
+---
+
+## Обновления курса
+
+Когда автор выкладывает новые недели — подтяни изменения в свой workbook (позже в курсе будет отдельный урок; пока достаточно заново sync template или `git pull upstream` если настроишь remote на curriculum).
+
+---
+
+## Нужна помощь?
+
+- Опечатка в уроке → issue или PR **только** в файлы уроков, без своих `submissions/`  
+- Застрял на Rework → читай список исправлений от Teacher, не проси «сделай за меня»
+
+Удачи. Первый урок: [1.1 — DoD и язык агента](weeks/01/lessons/01-agent-language-and-dod.md).

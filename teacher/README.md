@@ -6,7 +6,8 @@
 |---|---|
 | Роль | `teacher/rules/teacher.mdc` |
 | Проверка ДЗ | `teacher/skills/grade-homework/SKILL.md` |
-| Как вызывается | фраза «проверь домашку…» → stub в `.cursor/skills/grade-homework` читает эти файлы |
+| **Болванки приложений** | `teacher/skills/scaffold-*/SKILL.md` — [каталог](skills/scaffold-apps/README.md) |
+| Как вызывается | stub в `.cursor/skills/` → читает `teacher/…` |
 
 **Не копируй** папку `teacher/` в другие проекты и не сливай её содержимое в «свой» набор rules/skills для работы.
 

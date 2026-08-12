@@ -1,79 +1,110 @@
-# Cursor Harness Course — QA → Automation
+# Карта курса — Cursor Harness (QA → Automation)
 
-Личный курс: ты остаёшься QA-мозгом, а Cursor становится фабрикой рабочих артефактов (кейсы, баги, тесты, CI) под твоим приёмным контролем.
+Курс на **~8 недель** плотного темпа. Ты остаёшься QA-мозгом: ставишь задачи, принимаешь артефакты, гоняешь проверки. Cursor и харнес делают черновую работу.
 
-## Одна петля на весь курс
+---
+
+## Главная идея
 
 ```mermaid
 flowchart LR
-  QA[QA: что проверить / риск / DoD] --> AI[Cursor: сгенерировать артефакт]
-  AI --> AQA[AQA: прогон / CI / автотест]
+  QA[QA: риск, DoD, кейсы] --> AI[Cursor Agent]
+  AI --> AQA[Тесты, CI]
   AQA --> QA
 ```
 
-- **QA** — постановка, дизайн, приоритет, приёмка, баг как факт.  
-- **AI + Cursor** — черновик и правка артефактов по твоему DoD.  
-- **AQA** — то, что можно гонять повторно (скрипты, CI, отчёты).
+- **QA** — что проверять, как приоритизировать, когда сказать Rework  
+- **AI** — шаблоны, код, тесты по твоему ТЗ  
+- **AQA** — повторяемый прогон (Vitest, XCTest, GitHub Actions)
 
-## Руками vs через AI
+К концу курса большая часть **тела** артефактов генерируется AI; твоя ценность — **заказ, приёмка, оркестрация**.
 
-| Метка | Значит |
+---
+
+## Домашка: HAND / AI / MIX
+
+В каждом уроке в таблице указано, что делать самому, что поручать Agent.
+
+| Метка | Смысл |
 |-------|--------|
-| **HAND** | Сам. AI можно спросить «объясни», нельзя писать ответ/артефакт за тебя. |
-| **AI** | Артефакт через Agent; ты принимаешь по DoD/diff. |
-| **MIX** | Бриф/промпт руками; тело AI; приёмка руками. |
+| **HAND** | Только ты (теория, выводы, git, smoke) |
+| **AI** | Agent создаёт артефакт; ты принимаешь по DoD |
+| **MIX** | Ты — бриф и промпт; AI — содержимое; ты — diff |
 
-К концу курса почти всё тело артефактов — через AI; ты оркестрируешь и принимаешь.
+---
 
-## GitHub: задания и ответы раздельно
+## GitHub
 
-| Репо | Кто | Содержимое |
-|------|-----|------------|
-| **Curriculum** (твой GitHub, template) | Автор | уроки, rubrics, templates, `teacher/` |
-| **Workbook** (GitHub студента) | Студент | то же + сдачи, practice, `projects/`, свой `.cursor` |
+Задания — в template curriculum. Ответы — **только в workbook студента**.
 
-Дока: [`docs/github-workflow.md`](docs/github-workflow.md) · студенту: [`STUDENT.md`](STUDENT.md) · автору: [`AUTHOR.md`](AUTHOR.md)
+→ [STUDENT.md](STUDENT.md) · [docs/github-workflow.md](docs/github-workflow.md)
 
-## Student `.cursor/` vs Teacher
+---
 
-| Контур | Путь | Portable |
-|--------|------|----------|
-| **Твой харнес** | `.cursor/` | Да (минус COURSE_ONLY) |
-| **Препод** | `teacher/` | Нет |
+## Харнес
 
-Подробно: [`docs/cursor-layout.md`](docs/cursor-layout.md).
+| Контур | Где | Зачем |
+|--------|-----|--------|
+| Student | `.cursor/` | Твои rules/skills — portable |
+| Teacher | `teacher/` | Проверка ДЗ, scaffold-ТЗ приложений |
 
-## Формат
+→ [docs/cursor-layout.md](docs/cursor-layout.md)
 
-- **8 недель**, плотный темп  
-- Teacher проверяет: `проверь домашку недели N, урок M`  
-- Приложения учебные; ценность — процесс и харнес  
+**Scaffold skills** (болванки приложений): [teacher/skills/scaffold-apps/README.md](teacher/skills/scaffold-apps/README.md)
 
-## Стек
+---
 
-| Платформа | Стек | Приложение |
-|-----------|------|------------|
-| Web | TS + React | Tip Calculator |
-| Android | Kotlin + Compose | Water Tracker |
-| iOS | Swift + SwiftUI | Countdown List |
-| Black-box | Playwright | Yango Motors |
-| Позже | Appium (Kotlin) | один сценарий |
-| Выпускной | — | Bug Tracker |
+## Программа по неделям
 
-## Недели
+| # | Тема | Приложение | Статус |
+|---|------|------------|--------|
+| 1 | Cursor + основы QA | артефакты на бумаге | ✅ [weeks/01](weeks/01) |
+| 2 | Web + unit + CI | Tip Calculator | 🟡 [урок 1](weeks/02/lessons/01-scaffold-and-git.md) |
+| 3 | Web e2e, POM | Tip Calculator | план |
+| 4 | Android | Water Tracker | план |
+| 5 | iOS | Countdown List | план |
+| 6 | Rules, skills, memory | харнес v1 | план |
+| 7 | Black-box + Appium | Yango Motors | план |
+| 8 | MCP, multi-agent | Bug Tracker | план |
 
-| # | Тема | Статус |
-|---|------|--------|
-| 01 | [Cursor + основы QA](weeks/01) | **готов** |
-| 02 | [Web: Tip Calculator + unit + CI](weeks/02) | **урок 1 открыт** |
-| 03–08 | mobile, harness, Yango, выпускной | скоро |
+---
 
-**Сейчас:** [Неделя 2 → Урок 1](weeks/02/lessons/01-scaffold-and-git.md)
+## Модуль 1 — что внутри
 
-## Точки входа Teacher
+Четыре урока + checkpoint:
 
-| | |
-|---|---|
-| Логика | `teacher/rules/teacher.mdc`, `teacher/skills/grade-homework/` |
-| Stub в Cursor | `.cursor/skills/grade-homework/` (COURSE_ONLY) |
-| Workspace rule | `.cursor/rules/course-workspace.mdc` (COURSE_ONLY) |
+1. DoD и язык заказа агенту  
+2. Chat / Agent / diff / Reject  
+3. STLC и lifecycle бага  
+4. Типы тестов, EP/BVA, сьюты  
+
+→ [weeks/01/README.md](weeks/01/README.md)
+
+---
+
+## Модуль 2 — что уже есть
+
+1. **Scaffold** Tip Calculator (React + TS) + Git в workbook  
+2. Unit (Vitest) — скоро  
+3. GitHub Actions — скоро  
+4. Smoke / regression — скоро  
+
+→ [weeks/02/README.md](weeks/02/README.md)
+
+---
+
+## Проверка
+
+```text
+проверь домашку недели N, урок M
+проверь checkpoint недели N
+```
+
+Teacher: `teacher/rules/teacher.mdc`, skill `grade-homework`.
+
+---
+
+## С чего начать прямо сейчас
+
+Новый студент: [STUDENT.md](STUDENT.md) → [Неделя 1](weeks/01/README.md)  
+Прошёл модуль 1: [Неделя 2, урок 1](weeks/02/lessons/01-scaffold-and-git.md)

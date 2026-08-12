@@ -1,63 +1,68 @@
-# Неделя 1 — QA + Cursor в одной петле
+# Модуль 1 — Cursor и основы QA
 
-**Статус:** уроки 1–4 + checkpoint готовы.
+**Время:** примерно 4–8 часов  
+**Результат:** умеешь заказывать работу у Agent, принимать diff, оформлять баги и сьюты; есть шаблоны и зачаток харнеса.
 
-**Цель модуля:** научиться **заказывать** QA-артефакты у AI и **принимать** их как тест-лид: с DoD, diff и честным Rework. Параллельно собирается словарь STLC / баг / типы тестов — тот же, что потом ляжет в автотесты и CI.
+Кода приложений в этом модуле нет — только навыки, которые понадобятся со **2-й недели**.
 
-## Петля модуля
+---
 
-```mermaid
-flowchart TB
-  subgraph hand [HAND — твоя голова]
-    H1[Риск и цель]
-    H2[DoD и приёмка]
-    H3[Вердикт Pass/Rework]
-  end
-  subgraph ai [AI — Cursor Agent]
-    A1[Шаблон / кейс / баг / сьют]
-  end
-  H1 --> A1 --> H2 --> H3
-  H3 -->|Rework| A1
-```
+## Чему научишься
 
-На модуле 1 ещё рано требовать «всё только через AI». Но уже сейчас **рабочие артефакты** (шаблоны, баг, сьюты) помечены **AI** или **MIX** — привыкай не писать их руками «потому что так быстрее».
+- Формулировать запрос с **DoD** (критерии приёмки)  
+- Различать **Chat** и **Agent**, читать diff, делать Reject  
+- Понимать **STLC** и почему Fixed ≠ Closed  
+- Различать smoke, regression, negative, boundary; набросать **EP/BVA**  
+- Сдавать домашку и получать вердикт **Pass / Rework** от Teacher  
+
+---
 
 ## Уроки
 
-| Урок | Связка QA ↔ AI | Cursor сегодня |
-|------|----------------|----------------|
-| [1. DoD](lessons/01-agent-language-and-dod.md) | Промпт = заказ тест-артефакта | каркас запроса |
-| [2. Diff](lessons/02-chat-agent-diff.md) | Accept diff = приёмка билда от подрядчика | Chat/Agent, `@`, Reject |
-| [3. STLC + баг](lessons/03-stlc-and-bug-lifecycle.md) | Стадии процесса; Fixed≠Closed | новый чат, `@` папка, allowlist |
-| [4. Типы + EP/BVA](lessons/04-testing-types-and-design.md) | Сьюты как заказ покрытия | формат таблицы, модель |
-| [Checkpoint](CHECKPOINT.md) | Сборка петли модуля | — |
+| # | Тема | Файл | Время |
+|---|------|------|-------|
+| 1 | DoD и заказ артефакта | [01-agent-language-and-dod.md](lessons/01-agent-language-and-dod.md) | ~1 ч |
+| 2 | Chat, Agent, diff | [02-chat-agent-diff.md](lessons/02-chat-agent-diff.md) | ~1 ч |
+| 3 | STLC и баг | [03-stlc-and-bug-lifecycle.md](lessons/03-stlc-and-bug-lifecycle.md) | ~1.5 ч |
+| 4 | Типы тестов, EP/BVA | [04-testing-types-and-design.md](lessons/04-testing-types-and-design.md) | ~1.5 ч |
+| ✓ | **Checkpoint** | [CHECKPOINT.md](CHECKPOINT.md) | ~1 ч |
 
-## Два контура (не путать)
+---
 
-| | Student harness | Teacher |
-|---|-----------------|---------|
-| Где | **`.cursor/`** | **`teacher/`** |
-| Зачем | переиспользовать везде | проверка ДЗ только в курсе |
-| Дока | [docs/cursor-layout.md](../docs/cursor-layout.md) | [teacher/README.md](../teacher/README.md) |
+## Как проходить урок
 
-В `.cursor` ещё лежат тонкие COURSE_ONLY stub/router — при экспорте их выкидываешь (`.cursor/COURSE_ONLY.md`).
+1. Прочитай урок  
+2. Сделай мини-практику в Cursor  
+3. Заполни `submissions/lesson-NN.md` (из `lesson-NN.template.md`)  
+4. Напиши: `проверь домашку недели 1, урок N`  
+5. Доведи до Pass  
 
-В модуле 1 своих skills пока нет — так и задумано; появятся, когда урок скажет создать файл в `.cursor/…`.
+После уроков 1–4: `проверь checkpoint недели 1`
 
-Домашки пишутся в **твоём** GitHub-workbook (не в репо автора).  
-Файлы: `submissions/lesson-NN.md` из `*.template.md`.  
-Проверка локально: `проверь домашку недели 1, урок N`.  
-Как устроены репо: [docs/github-workflow.md](../docs/github-workflow.md), [STUDENT.md](../STUDENT.md).
+---
 
-## Разметка ДЗ
+## Что появится в workbook
 
-- **HAND** — сам; AI не пишет ответ за тебя  
-- **AI** — файл/пакет должен быть сгенерирован Agent’ом; в self-check укажи `via: agent`  
-- **MIX** — бриф/промпт руками, тело через AI, приёмка руками  
+| Артефакт | Урок |
+|----------|------|
+| `templates/test-case.md` | 1 |
+| `weeks/01/practice/cursor-controls.md` | 2 |
+| `templates/bug-report.md`, `stlc-mini.md` | 3 |
+| `templates/test-suite.md`, `tip-suites.md` | 4 |
+| `docs/prompting.md` | checkpoint |
 
-## Сдача
+Все ответы — в **твоём** GitHub. Как устроено: [STUDENT.md](../STUDENT.md).
 
-1. `submissions/lesson-NN.template.md` → `lesson-NN.md`  
-2. Практика по меткам HAND/AI/MIX  
-3. `проверь домашку недели 1, урок N`  
-4. После уроков 1–4 → `проверь checkpoint недели 1`
+---
+
+## Метки HAND / AI / MIX
+
+- **HAND** — теория, таблицы, выводы  
+- **AI** — шаблоны, баг-репорты, сьюты через Agent  
+- **MIX** — промпт руками, генерация AI, приёмка руками  
+
+---
+
+## Дальше
+
+Модуль 2: первое приложение — [Tip Calculator](../02/README.md).

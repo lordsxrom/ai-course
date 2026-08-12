@@ -1,37 +1,83 @@
-# AI Course — Cursor Harness (QA → Automation)
+# AI Course — от ручного QA к автоматизации через Cursor
 
-Курс для ручного QA, который учится управлять AI в Cursor и собирать portable-харнес: rules, skills, тесты, CI.
+Практический курс для тестировщиков: учишься **управлять AI в Cursor** так же, как управляешь качеством — через ТЗ, приёмку и тесты. К финалу у тебя свой **харнес** (rules, skills, CI), на котором собираются и проверяются учебные приложения.
 
-## Два репозитория
+Не цель курса — стать сильным разработчиком. Цель — уметь ставить задачи агенту, принимать результат и наращивать автоматизацию.
 
-| Репо | Кто | Что внутри |
-|------|-----|------------|
-| **Этот (curriculum)** | Автор курса | уроки, rubrics, templates, `teacher/` |
-| **Workbook** | Студент | template + свои ответы, practice, `projects/` |
+---
 
-Студентам: **[STUDENT.md](STUDENT.md)** — Use this template → свой GitHub.  
-Автору: **[AUTHOR.md](AUTHOR.md)**.
+## Кому подходит
 
-Подробно: [docs/github-workflow.md](docs/github-workflow.md).
+- Ручной QA / junior, который идёт в автоматизацию  
+- Уже работаешь с Cursor, но хочешь систему, а не «магические промпты»  
+- Готов делать домашки в **своём** GitHub и проходить проверку Teacher в Cursor  
 
-## Старт
+---
 
-1. Открой [COURSE.md](COURSE.md) — карта курса.  
-2. Модуль 1: [weeks/01](weeks/01) — уроки 1–4 + checkpoint.  
-3. **Сейчас:** [weeks/02](weeks/02) — урок 1, Tip Calculator.  
-4. Проверка ДЗ: `проверь домашку недели N, урок M`.
+## Как устроен репозиторий
 
-## Стек (кратко)
+Этот репо на GitHub — **учебник (curriculum)**. Здесь только задания, уроки и инструменты проверки.
 
-Web (React+TS) · Android (Kotlin+Compose) · iOS (Swift+SwiftUI) · Playwright · Appium · GitHub Actions · выпускной Bug Tracker.
+| | Curriculum (этот репо) | Workbook (твой репо) |
+|---|------------------------|----------------------|
+| **Кто владелец** | Автор курса | Ты |
+| **Что внутри** | Уроки, rubrics, шаблоны, Teacher | То же + **твои ответы**, код приложений, practice |
+| **Как получить** | Template на GitHub | **Use this template** → свой репо |
 
-## Раскладка харнеса
+Подробная схема: [docs/github-workflow.md](docs/github-workflow.md).
 
-- **Student (portable):** `.cursor/` — переносишь в другие проекты  
-- **Teacher:** `teacher/` — только курс  
+**Начать учиться:** [STUDENT.md](STUDENT.md)  
+**Карта курса:** [COURSE.md](COURSE.md)
 
-[docs/cursor-layout.md](docs/cursor-layout.md)
+---
 
-## Лицензия
+## Что уже опубликовано
 
-Уточни у автора курса при публичном форке.
+| Модуль | Содержание | Статус |
+|--------|------------|--------|
+| **1** | Cursor, DoD, diff, STLC, баги, типы тестов, checkpoint | готов |
+| **2** (начало) | Tip Calculator на React — scaffold + Git | урок 1 открыт |
+
+**Сейчас иди сюда:** [Неделя 2, урок 1](weeks/02/lessons/01-scaffold-and-git.md)  
+Если только зашёл — начни с [Недели 1](weeks/01/README.md).
+
+---
+
+## Чем закончится курс (план)
+
+За ~8 недель — разные учебные приложения (web, Android, iOS), black-box по Yango Motors, Appium, выпускной **Bug Tracker**. На каждом шаге — тест-кейсы, сьюты, нативные тесты, GitHub Actions.
+
+| Платформа | Приложение |
+|-----------|------------|
+| Web | Tip Calculator → тесты + CI |
+| Android | Water Tracker (Kotlin, Compose) |
+| iOS | Countdown List (Swift, SwiftUI) |
+| Black-box | Yango Motors |
+| Выпускной | Bug Tracker |
+
+---
+
+## Проверка домашки
+
+В Cursor, в **своём** workbook:
+
+```text
+проверь домашку недели 1, урок 3
+проверь checkpoint недели 1
+```
+
+Работает локально через Teacher (`teacher/` + skills). Живого ревьюера нет — но rubric такой же, как у препода.
+
+---
+
+## Полезные ссылки
+
+- [Старт студента](STUDENT.md)  
+- [Раскладка `.cursor` и Teacher](docs/cursor-layout.md)  
+- [Шпаргалка промптов](docs/prompting.md) (заполняешь на checkpoint модуля 1)  
+- [Приложения курса](projects/README.md)  
+- [Scaffold skills — болванки приложений](teacher/skills/scaffold-apps/README.md)
+
+---
+
+Репозиторий-template: https://github.com/lordsxrom/ai-course
