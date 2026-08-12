@@ -1,7 +1,9 @@
 # Projects (student workbook)
 
-Учебные приложения (Tip Calculator, Water Tracker, …) появляются **здесь в репо студента**.
+Учебные приложения — spec в `weeks/WW/spec/`; код в `projects/` **workbook студента**.
 
-В curriculum автора эта папка почти пустая — только этот README.
+См. [docs/github-workflow.md](../docs/github-workflow.md).
 
-См. [`docs/github-workflow.md`](../docs/github-workflow.md).
+| Проект | Spec | Код (workbook) |
+|--------|------|----------------|
+| Tip Calculator | [weeks/02/spec/tip-calculator.md](../weeks/02/spec/tip-calculator.md) | `projects/web-tip-calculator/` |

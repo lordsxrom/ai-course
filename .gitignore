@@ -13,6 +13,9 @@ weeks/*/practice/**
 projects/**
 !projects/README.md
 
+# Curriculum specs (no student code)
+!weeks/*/spec/**
+
 # Local / secrets
 .env
 .env.*

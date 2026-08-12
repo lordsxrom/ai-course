@@ -4,7 +4,7 @@
 
 ## 1. Создай свой workbook
 
-1. Открой репозиторий курса (template).  
+1. Открой https://github.com/lordsxrom/ai-course (template).  
 2. Кнопка **Use this template** → Create a new repository.  
 3. Репо должно быть **под твоим аккаунтом** (не push в репо автора).  
 4. Clone свой репо и открой папку в Cursor.

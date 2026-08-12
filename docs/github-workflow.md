@@ -26,7 +26,7 @@ flowchart LR
 
 1. Этот каталог = **curriculum**.  
 2. В GitHub: создать репо (например `ai-course`), запушить.  
-3. Settings → **Template repository** = On — студентам удобнее «Use this template», чем классический fork (меньше путаницы с PR «назад»).  
+3. Сделай template: `gh repo edit --template` (или Settings → **Template repository** = On) — студентам удобнее «Use this template», чем классический fork (меньше путаницы с PR «назад»).  
 4. Не коммить студенческие ответы. Защита: [`.gitignore`](../.gitignore) + дисциплина.  
 5. Обновления курса = коммиты только в curriculum; студенты подтягивают отдельно (см. ниже).
 

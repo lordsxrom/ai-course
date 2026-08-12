@@ -65,7 +65,10 @@ flowchart LR
 | # | Тема | Статус |
 |---|------|--------|
 | 01 | [Cursor + основы QA](weeks/01) | **готов** |
-| 02–08 | по плану | скоро |
+| 02 | [Web: Tip Calculator + unit + CI](weeks/02) | **урок 1 открыт** |
+| 03–08 | mobile, harness, Yango, выпускной | скоро |
+
+**Сейчас:** [Неделя 2 → Урок 1](weeks/02/lessons/01-scaffold-and-git.md)
 
 ## Точки входа Teacher
 
